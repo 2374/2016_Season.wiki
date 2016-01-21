@@ -6,7 +6,7 @@ PID stands for proportional-integral-derivative (or Pelvic Inflammatory Disease,
 
 Let's look at the code:
 
-`double prevError;
+``double prevError;
 double motorVoltage = 0;
 double integral;
 double maxRate=9.79;
@@ -34,7 +34,7 @@ public void resetPid(){
 	prevError = 0;
 	integral = 0;
 	motorVoltage = 0;
-}`
+}
 
 ^Note that the values up here probably changed throughout lengthy experimentation.
 
