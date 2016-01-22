@@ -4,41 +4,7 @@ While you could just as easily read a wikipedia article on this, I think this is
 
 PID stands for proportional-integral-derivative (or Pelvic Inflammatory Disease, depending on who you ask, but certainly not in this context). In a PID controller, three experimentally determined constants (P, I, and D) are maintained for each of these respective components.
 
-Let's look at the code:
-
-``double prevError;
-double motorVoltage = 0;
-double integral;
-double maxRate=9.79;
-	
-public void PIDShooter(double targetSpeed) {
-	double error = targetSpeed*maxRate - getRate();
-	double P = 0.005;
-	double I = 0.00005;
-	double D = -0.005;
-	if (Math.abs(error) >= 0) {
-		motorVoltage += (error * P) + (error - prevError) * D
-				+ (integral * I);
-		if (motorVoltage > maxRate) {
-			motorVoltage = maxRate;
-		} else if (motorVoltage < -maxRate) {
-			motorVoltage = -maxRate;
-		}
-		wheel.set(motorVoltage/maxRate);
-		integral += error;
-		prevError = error;
-	}
-}
-	
-public void resetPid(){
-	prevError = 0;
-	integral = 0;
-	motorVoltage = 0;
-}
-
-^Note that the values up here probably changed throughout lengthy experimentation.
-
-So we have the motor voltage reset such that:
+So if you look at the code, you will see that we have the motor voltage reset such that:
  motorVoltage += (error * P) + (error - prevError) * D + (integral * I);
 
 In other words, you add to the current motor voltage three numbers:
